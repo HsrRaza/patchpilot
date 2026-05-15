@@ -4,18 +4,9 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-primary: #020617;
-  --bg-secondary: #0f172a;
-  --accent-blue: #3b82f6;
-  --accent-purple: #8b5cf6;
-  --glass-bg: rgba(30, 41, 59, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.08);
-}
-
 @layer base {
   body {
-    @apply bg-slate-950 text-slate-200 antialiased selection:bg-blue-500/30 selection:text-blue-200;
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-200 antialiased selection:bg-blue-500/30 selection:text-blue-200 transition-colors duration-300;
     font-family: 'Inter', sans-serif;
   }
   
@@ -26,34 +17,27 @@
 
 @layer components {
   .glass-card {
-    @apply bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+    @apply bg-white/70 dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-2xl shadow-xl dark:shadow-2xl transition-all duration-300;
   }
   
   .glass-header {
-    @apply sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/5;
+    @apply sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-white/5;
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-br from-blue-400 via-indigo-400 to-purple-500;
-  }
-
-  .gradient-border {
-    position: relative;
-    border-radius: 1rem;
-    padding: 1px;
-    background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.5), rgba(139, 92, 246, 0.5));
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-500;
   }
 
   .btn-primary {
-    @apply relative overflow-hidden px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 active:scale-95 disabled:opacity-50 disabled:active:scale-100;
+    @apply relative overflow-hidden px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 active:scale-95 disabled:opacity-50 disabled:active:scale-100;
   }
 
   .btn-secondary {
-    @apply px-6 py-2.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-white/5 transition-all duration-300 flex items-center justify-center gap-2 active:scale-95;
+    @apply px-6 py-2.5 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold rounded-xl border border-slate-200 dark:border-white/5 transition-all duration-300 flex items-center justify-center gap-2 active:scale-95;
   }
 
   .input-field {
-    @apply w-full bg-slate-900/80 border border-white/10 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-300 placeholder:text-slate-500;
+    @apply w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-300 placeholder:text-slate-400 dark:placeholder:text-slate-500;
   }
 
   .premium-scrollbar::-webkit-scrollbar {
@@ -63,7 +47,7 @@
     @apply bg-transparent;
   }
   .premium-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+    @apply bg-slate-300 dark:bg-slate-800 rounded-full hover:bg-slate-400 dark:hover:bg-slate-700 transition-colors;
   }
 }
 
@@ -78,5 +62,5 @@
 }
 
 .glow-blue {
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+  @apply shadow-[0_0_20px_rgba(59,130,246,0.1)] dark:shadow-[0_0_20px_rgba(59,130,246,0.15)];
 }

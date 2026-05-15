@@ -23,6 +23,17 @@ export interface Report {
   reviewerNote: string;
 }
 
+export interface ImpactMetrics {
+  issuesDetected: number;
+  patchesGenerated: number;
+  testsCreated: number;
+  qualityImprovement: number;
+  estimatedTimeSavedHours: number;
+  estimatedCostSaved: number;
+  patchConfidence: number;
+  reviewEffortReduced: number;
+}
+
 export interface IRefactorJob {
   jobId: string;
   status: string;
@@ -40,6 +51,7 @@ export interface IRefactorJob {
   report: Report;
   riskLevel: string;
   filesChanged: number;
+  impactMetrics: ImpactMetrics;
   createdAt: string;
 }
 

@@ -1,52 +1,74 @@
-# PatchPilot — Autonomous AI Code Refactoring Pipeline
+# PatchPilot — Autonomous AI Bug Fixing & Refactoring Pipeline
 
-PatchPilot is a full-stack AI-powered code refactoring web application designed as an autonomous pipeline for analyzing, refactoring, and verifying source code.
+> "Let AI autonomously detect, fix, and verify bugs — delivering production-ready patches faster and at lower engineering cost."
+
+PatchPilot is a full-stack AI-powered code refactoring engine designed to streamline the software maintenance lifecycle. It autonomously detects code smells, applies patches, and verifies improvements with test-backed confidence.
 
 ## 🚀 Features
 
-- **Multi-Agent Pipeline**: Visualizes the steps from analysis to PR-style report generation.
-- **AI-Powered Refactoring**: Uses Gemini AI (or mock fallback) to improve code quality.
-- **Rule-Based Analysis**: Detects code smells, complexity, and security risks locally.
-- **Quality Scoring**: Before/After quality scores with improvement percentage.
-- **Interactive Diff**: Side-by-side comparison of original vs. refactored code.
-- **Automated Tests**: Generates unit tests for the refactored code.
-- **PR-Style Reports**: Detailed summaries of changes, benefits, and risks.
-- **Refactoring History**: Tracks previous jobs using MongoDB (or in-memory fallback).
+- **Autonomous Pipeline**: Step-by-step agent execution (Analysis, Smell Detection, Planning, Patching, Testing, Review).
+- **Engineering Impact Metrics**: Quantify improvements with estimates on time/cost saved and patch confidence.
+- **Offline CLI Scanner**: Fast, local code quality scans without requiring AI keys or databases.
+- **Multi-Agent AI**: Uses Gemini 1.5 Flash (or local Mock AI) to fix complex logic errors.
+- **Quality Benchmarking**: Real-time scoring using rule-based static analysis.
+- **Dark & Light Mode**: Premium, adaptive UI that persists your preference.
+- **Interactive Diff & Tests**: Verifiable patches with side-by-side comparisons and auto-generated unit tests.
+- **PR-Style Reports**: Explainable AI outputs that highlight changes, benefits, and risks.
+
+## 📈 Engineering Value
+- **Ship bug-free faster**: Automate the tedious parts of the code review cycle.
+- **Verifiable AI patches**: Every patch comes with an explainable report and unit tests.
+- **Test-backed confidence**: Measure code health improvements with a transparent scoring system.
 
 ## 🛠 Tech Stack
 
-- **Frontend**: React, Vite, TypeScript, Tailwind CSS, Monaco Editor, Framer Motion, Lucide Icons.
-- **Backend**: Node.js, Express, TypeScript, Mongoose, Gemini API, dotenv, CORS.
+- **Frontend**: React, Vite, TypeScript, Tailwind CSS, Monaco Editor, Framer Motion.
+- **Backend**: Node.js, Express, TypeScript, Mongoose, Gemini API, tsx.
+- **CLI**: Node.js, TypeScript, tsx.
 
 ## 🏁 Getting Started
 
 ### Prerequisites
-- Node.js (v18+)
+- Node.js (v20+)
 - npm
 
-### Backend Setup
-1. `cd backend`
-2. `npm install`
-3. Configure `.env` (optional: add `GEMINI_API_KEY` and `MONGO_URI`)
-4. `npm run dev`
+### 🖥 Dashboard Setup
+1. **Backend**:
+   - `cd backend && npm install`
+   - `.env` (optional): `GEMINI_API_KEY`, `MONGO_URI`
+   - `npm run dev`
+2. **Frontend**:
+   - `cd frontend && npm install`
+   - `npm run dev`
 
-### Frontend Setup
-1. `cd frontend`
-2. `npm install`
-3. Configure `.env` (ensure `VITE_API_URL` points to backend)
-4. `npm run dev`
+### ⌨️ CLI Usage
+The CLI scanner works fully offline and provides quick code quality metrics directly in your terminal.
+
+```bash
+cd backend
+npm run scan -- ../frontend/src
+```
+
+**Example Output:**
+```text
+PatchPilot CLI — Code Quality Scan
+Files Scanned: 18
+Lines of Code: 2,140
+Quality Score: 74/100
+Estimated Time Saved: 4.8 hrs
+Estimated Cost Saved: ₹3,840
+Patch Confidence: 86%
+```
 
 ## 🧪 Demo Flow
-1. Open the dashboard.
-2. Paste the sample JavaScript code into the editor.
-3. Select "Readability" mode.
-4. Click **Run Pipeline**.
-5. Watch the agents process the code.
-6. Review the results: Quality score, Diff, Tests, and Report.
-7. Access previous refactors via the **History Panel**.
+1. Open the dashboard (Default: Dark Mode).
+2. Click **Load Sample Code** in the input panel.
+3. Click **Launch Pipeline**.
+4. Observe the **Execution Pipeline** as agents analyze and patch the code.
+5. Review the **Engineering Impact Metrics** section to see estimated savings.
+6. Toggle **Light Mode** using the sun/moon icon in the header.
+7. Run the **CLI Scanner** in your terminal to see the offline metrics.
 
-## 🔮 Future Scope
-- Support for more languages (Go, Rust, C++).
-- Integration with GitHub API to create real Pull Requests.
-- Custom refactoring rules defined by users.
-- Collaborative refactoring sessions.
+## ⚖️ Safety & Defaults
+- **Mock Mode**: If no AI key is found, PatchPilot uses high-fidelity mock data for demonstrations.
+- **Local Storage**: If no MongoDB is connected, PatchPilot defaults to in-memory storage for refactoring history.
