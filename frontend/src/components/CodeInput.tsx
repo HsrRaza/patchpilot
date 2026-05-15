@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Editor from '@monaco-editor/react';
-import { Play, RotateCcw, FileCode, Zap, ChevronDown, Layers } from 'lucide-react';
+import { RotateCcw, FileCode, Zap, ChevronDown, Layers } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface CodeInputProps {

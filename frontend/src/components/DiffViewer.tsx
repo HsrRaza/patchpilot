@@ -1,6 +1,4 @@
-import React from 'react';
 import ReactDiffViewer from 'react-diff-viewer-continued';
-import { Code2 } from 'lucide-react';
 
 interface DiffViewerProps {
   oldCode: string;
@@ -12,7 +10,7 @@ export const DiffViewer: React.FC<DiffViewerProps> = ({ oldCode, newCode }) => {
     <div className="card">
       <div className="p-4 border-b border-dark-border flex justify-between items-center bg-slate-900/50">
         <h3 className="text-lg font-semibold flex items-center gap-2">
-          <Code2 size={20} className="text-blue-500" />
+          <div className="w-2 h-2 bg-blue-500 rounded-full shadow-[0_0_8px_rgba(59,130,246,0.5)]"></div>
           Patch Comparison (Original vs. Refactored)
         </h3>
         <div className="flex gap-4 text-xs font-medium">
@@ -44,7 +42,7 @@ export const DiffViewer: React.FC<DiffViewerProps> = ({ oldCode, newCode }) => {
                 wordRemovedBackground: 'rgba(239, 68, 68, 0.3)',
               }
             },
-            code: {
+            contentText: {
               fontFamily: 'JetBrains Mono, Menlo, Monaco, Consolas, Courier New, monospace',
               fontSize: '13px',
               lineHeight: '1.6'

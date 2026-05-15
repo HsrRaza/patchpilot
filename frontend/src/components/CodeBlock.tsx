@@ -1,6 +1,5 @@
-import React from 'react';
-import { Copy, Check, FileCode2, Terminal } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { Copy, Check, Terminal } from 'lucide-react';
 
 interface CodeBlockProps {
   title: string;
@@ -9,7 +8,7 @@ interface CodeBlockProps {
 }
 
 export const CodeBlock: React.FC<CodeBlockProps> = ({ title, code, language }) => {
-  const [copied, setCopied] = React.useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(code);

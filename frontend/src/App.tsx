@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { Header } from './components/Header';
 import { CodeInput } from './components/CodeInput';

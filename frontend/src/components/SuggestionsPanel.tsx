@@ -1,4 +1,3 @@
-import React from 'react';
 import { Lightbulb, CheckCircle } from 'lucide-react';
 
 interface SuggestionsPanelProps {
